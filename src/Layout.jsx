@@ -37,7 +37,6 @@ export default function Layout() {
           </NavLink>
           <NavLink to="/experience">Experience</NavLink>
           <NavLink to="/projects">Projects</NavLink>
-          <NavLink to="/resume">Resume</NavLink>
           <button type="button" onClick={() => setDark((d) => !d)}>
             {dark ? "Light" : "Dark"}
           </button>

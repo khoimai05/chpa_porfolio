@@ -11,7 +11,7 @@ export default function Home() {
             <h1>Anh Cao</h1>
 
             <p className="lede">
-              Senior at Purdue double majoring in Finance &amp; Business Analytics.
+              At Purdue, double majoring in Finance &amp; Business Analytics.
             </p>
             <div className="cta">
               <a className="solid" href={LINKEDIN} target="_blank" rel="noopener">

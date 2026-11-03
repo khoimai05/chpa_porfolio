@@ -5,7 +5,7 @@ export default function Experience() {
     <main className="cv">
       <header className="cv-head">
         <h1>Anh Cao</h1>
-        <p className="cv-line">Finance &amp; Business Analytics · Purdue University · Class of 2027</p>
+        <p className="cv-line">Finance &amp; Business Analytics · Purdue University</p>
         <p className="cv-contact">
           <a href={MAIL}>fuonganh103@gmail.com</a>
           <span aria-hidden="true"> · </span>
@@ -23,7 +23,7 @@ export default function Experience() {
           <article className="cv-item" key={ed.school}>
             <div className="cv-row">
               <h3>{ed.school}</h3>
-              <span className="cv-dates">{ed.dates}</span>
+              {ed.dates && <span className="cv-dates">{ed.dates}</span>}
             </div>
             <div className="cv-row">
               <p className="cv-sub">{ed.degree}</p>

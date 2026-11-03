@@ -542,34 +542,6 @@ html[data-theme="dark"] .xp-shot.logo { background: #f4f1ea; }
   z-index: 6;
 }
 
-.resume-intro {
-  max-width: 36rem;
-  margin: 8px 0 20px;
-  font-size: 18px;
-  font-style: italic;
-  color: var(--muted);
-}
-.resume-actions {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-.resume-actions a {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.resume-actions a:hover { color: var(--gold); text-decoration: none; }
-.resume-frame {
-  width: 100%;
-  min-height: 75vh;
-  border: 1px solid var(--hair);
-  background: var(--bg-elev);
-}
-
 footer {
   border-top: 1px solid var(--hair);
   padding: 18px 40px 28px;

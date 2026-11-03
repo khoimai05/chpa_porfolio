@@ -61,7 +61,6 @@ export const EDUCATION = [
   {
     school: "Purdue University",
     degree: "B.S. Finance & B.S. Business Analytics",
-    dates: "Expected May 2027",
     place: "West Lafayette, IN",
     note: "Mitchell E. Daniels, Jr. School of Business",
   },
@@ -145,7 +144,6 @@ export const SKILLS = [
   "PowerPoint",
 ];
 
-export const RESUME = pub("Anh Cao - Resume - AA Finance Analyst.pdf");
 export const MAIL = "mailto:fuonganh103@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/anhpcao";
 export const PORTRAIT = pub("images/vo iu.avif");
