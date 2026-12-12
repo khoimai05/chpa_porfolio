@@ -5,7 +5,6 @@ export default function Experience() {
     <main className="cv">
       <header className="cv-head">
         <h1>Anh Cao</h1>
-        <p className="cv-line">Finance &amp; Business Analytics · Purdue University</p>
         <p className="cv-contact">
           <a href={MAIL}>fuonganh103@gmail.com</a>
           <span aria-hidden="true"> · </span>
@@ -23,11 +22,11 @@ export default function Experience() {
           <article className="cv-item" key={ed.school}>
             <div className="cv-row">
               <h3>{ed.school}</h3>
-              {ed.dates && <span className="cv-dates">{ed.dates}</span>}
+              <span className="cv-place">{ed.place}</span>
             </div>
             <div className="cv-row">
               <p className="cv-sub">{ed.degree}</p>
-              <span className="cv-place">{ed.place}</span>
+              {ed.dates && <span className="cv-dates">{ed.dates}</span>}
             </div>
             {ed.note && <p className="cv-note">{ed.note}</p>}
           </article>
@@ -40,11 +39,11 @@ export default function Experience() {
           <article className="cv-item" key={e.id}>
             <div className="cv-row">
               <h3>{e.firm}</h3>
-              <span className="cv-dates">{e.dates}</span>
+              <span className="cv-place">{e.place}</span>
             </div>
             <div className="cv-row">
               <p className="cv-sub">{e.role}</p>
-              <span className="cv-place">{e.place}</span>
+              <span className="cv-dates">{e.dates}</span>
             </div>
             <ul>
               {e.bullets.map((b) => (
@@ -56,17 +55,13 @@ export default function Experience() {
       </section>
 
       <section>
-        <h2>Skills</h2>
-        <p className="cv-skills">{SKILLS.join(" · ")}</p>
-      </section>
-
-      <section>
-        <h2>Certifications</h2>
-        <ul className="cv-plain">
-          {CERTS.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
+        <h2>Skills &amp; Certifications</h2>
+        <p className="cv-text">
+          <strong>Tools:</strong> {SKILLS.join(", ")}
+        </p>
+        <p className="cv-text">
+          <strong>Certifications:</strong> {CERTS.join("; ")}
+        </p>
       </section>
     </main>
   );

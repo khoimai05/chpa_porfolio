@@ -1,14 +1,15 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Cursor from "./Cursor.jsx";
+import { LINKEDIN, MAIL } from "./data.js";
 
 export default function Layout() {
   const loc = useLocation();
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem("theme") !== "light";
+      return localStorage.getItem("theme") === "dark";
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -21,7 +22,7 @@ export default function Layout() {
   }, [dark]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [loc.pathname]);
 
   return (
@@ -42,13 +43,20 @@ export default function Layout() {
           </button>
         </div>
       </nav>
+
       <div className="page" key={loc.pathname}>
         <Outlet />
       </div>
+
       {loc.pathname !== "/projects" && (
         <footer>
           <span className="sign">Anh Cao</span>
-          <span>{loc.pathname === "/" ? "Home" : loc.pathname.slice(1)}</span>
+          <span className="footer-links">
+            <a href={MAIL}>Email</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+          </span>
         </footer>
       )}
     </>

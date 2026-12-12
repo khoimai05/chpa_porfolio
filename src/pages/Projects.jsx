@@ -100,8 +100,14 @@ export default function Projects() {
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
+    const key = (e) => {
+      if (e.key === "ArrowRight") target.current = clamp(Math.round(target.current / width() + 1) * width());
+      else if (e.key === "ArrowLeft") target.current = clamp(Math.round(target.current / width() - 1) * width());
+    };
     window.addEventListener("resize", snap);
+    window.addEventListener("keydown", key);
     return () => {
+      window.removeEventListener("keydown", key);
       cancelAnimationFrame(raf);
       clearTimeout(snapT);
       el.removeEventListener("wheel", onWheel);
@@ -122,33 +128,36 @@ export default function Projects() {
   return (
     <>
       <div className="deck" ref={deckRef}>
-        {PROJECTS.map((p) => (
+        {PROJECTS.map((p, n) => (
           <article className="slide" key={p.id}>
-            <div className="xp-shot">
+            <figure className="slide-img">
               <img src={p.img} alt="" draggable={false} />
-            </div>
-            <div>
-              <p className="eyebrow">
-                {i + 1} / {PROJECTS.length}
+            </figure>
+            <div className="slide-copy">
+              <p className="kicker">
+                {String(n + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
               </p>
               <h2>{p.title}</h2>
-              <p className="meta">{p.meta}</p>
+              <p className="work-meta">{p.meta}</p>
               <p className="blurb">{p.blurb}</p>
               {p.href && (
                 <a className="more" href={p.href} target="_blank" rel="noopener">
-                  {p.link} →
+                  {p.link}
                 </a>
               )}
             </div>
           </article>
         ))}
       </div>
-      <div className="deck-ui rail-btns">
-        <button type="button" aria-label="Previous" onClick={() => go(-1)}>
-          ←
+      <div className="deck-ui">
+        <span className="deck-count">
+          {i + 1} of {PROJECTS.length}
+        </span>
+        <button type="button" aria-label="Previous project" onClick={() => go(-1)}>
+          ← Prev
         </button>
-        <button type="button" aria-label="Next" onClick={() => go(1)}>
-          →
+        <button type="button" aria-label="Next project" onClick={() => go(1)}>
+          Next →
         </button>
       </div>
     </>

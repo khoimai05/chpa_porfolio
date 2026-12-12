@@ -1,68 +1,99 @@
 import { Link } from "react-router-dom";
-import { EXPERIENCE, SKILLS, MAIL, LINKEDIN, PORTRAIT, CERTS } from "../data.js";
+import { CERTS, EDUCATION, EXPERIENCE, LINKEDIN, MAIL, PORTRAIT, PROJECTS, SKILLS } from "../data.js";
 
 export default function Home() {
+  const ed = EDUCATION[0];
   return (
-    <>
-      <header className="hero">
-        <div className="hero-inner">
-          <div>
-            <p className="eyebrow">Purdue University</p>
-            <h1>Anh Cao</h1>
-
-            <p className="lede">
-              At Purdue, double majoring in Finance &amp; Business Analytics.
-            </p>
-            <div className="cta">
-              <a className="solid" href={LINKEDIN} target="_blank" rel="noopener">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-          <div className="hero-photo">
-            <img src={PORTRAIT} alt="Anh Cao" />
-          </div>
+    <main className="home">
+      <header className="intro">
+        <div className="intro-text">
+          <p className="kicker">{ed.school}</p>
+          <h1>Anh Cao</h1>
+          <p className="lede">
+            At Purdue, double majoring in Finance &amp; Business Analytics.
+          </p>
+          <p className="intro-links">
+            <a href={LINKEDIN} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+            <a href={MAIL}>Email</a>
+            <Link to="/experience">Résumé</Link>
+          </p>
         </div>
+        <figure className="intro-photo">
+          <img src={PORTRAIT} alt="Anh Cao" />
+        </figure>
       </header>
 
-      <main className="wrap">
-        <div className="home-board">
-          {EXPERIENCE.map((e) => (
-            <Link className="home-card" to="/experience" key={e.id}>
-              <div className={`xp-shot${e.logo ? " logo" : ""}`}>
-                <img src={e.img} alt="" />
-              </div>
-              <h3>{e.role}</h3>
-              <p className="meta">{e.dates}</p>
-              <p className="home-firm">{e.firm}</p>
-            </Link>
-          ))}
+      <section className="block">
+        <h2 className="label">Experience</h2>
+        <div className="block-body">
+          <ol className="ledger">
+            {EXPERIENCE.map((e) => (
+              <li key={e.id}>
+                <span className="ledger-date">{e.dates}</span>
+                <div className="ledger-main">
+                  <h3>{e.role}</h3>
+                  <p className="ledger-firm">
+                    {e.firm}, <span>{e.place}</span>
+                  </p>
+                  <p className="ledger-note">{e.bullets[0]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link className="more" to="/experience">
+            Full résumé
+          </Link>
         </div>
+      </section>
 
-        <section>
-          <h2 className="section">Skills</h2>
-          <ul className="skills-grid">
-            {SKILLS.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          <div className="certs">
-            {CERTS.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
+      <section className="block">
+        <h2 className="label">Projects</h2>
+        <div className="block-body">
+          <div className="work">
+            {PROJECTS.map((p) => {
+              const inner = (
+                <>
+                  <div className="work-img">
+                    <img src={p.img} alt="" loading="lazy" />
+                  </div>
+                  <h3>{p.title}</h3>
+                  <p className="work-meta">{p.meta}</p>
+                  <p className="work-blurb">{p.blurb}</p>
+                </>
+              );
+              return p.href ? (
+                <a className="work-item" href={p.href} target="_blank" rel="noopener" key={p.id}>
+                  {inner}
+                </a>
+              ) : (
+                <Link className="work-item" to="/projects" key={p.id}>
+                  {inner}
+                </Link>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="contact">
-          <h2 className="section">Contact</h2>
-          <a className="big" href={MAIL}>
-            fuonganh103@gmail.com
-          </a>
-          <a className="big" href={LINKEDIN} target="_blank" rel="noopener">
+      <section className="block">
+        <h2 className="label">Skills</h2>
+        <div className="block-body">
+          <p className="plain">{SKILLS.join(", ")}.</p>
+          <p className="plain muted">{CERTS.join("; ")}.</p>
+        </div>
+      </section>
+
+      <section className="block">
+        <h2 className="label">Contact</h2>
+        <div className="block-body contact">
+          <a href={MAIL}>fuonganh103@gmail.com</a>
+          <a href={LINKEDIN} target="_blank" rel="noopener">
             linkedin.com/in/anhpcao
           </a>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   );
 }
