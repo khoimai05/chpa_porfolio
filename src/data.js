@@ -78,7 +78,7 @@ export const PROJECTS = [
     meta: "Real estate · $17M underwrite · 31 units",
     blurb:
       "10-year model covering rents, costs, $5.1M renovations, and the downside case.",
-    img: pub("images/pd.jfif"),
+    img: pub("images/n_project_destined.png"),
   },
   {
     id: "oscars",
